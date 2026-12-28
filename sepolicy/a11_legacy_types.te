@@ -1,0 +1,43 @@
+# Types referenced by the cm-14.1 era MTK/vendor policy that were dropped
+# from the Android 11 platform policy (system/sepolicy). Declared here so
+# the policy compiles; attributes chosen to match their historic usage.
+
+# device nodes
+type alarm_device, dev_type;
+type gps_device, dev_type;
+type log_device, dev_type;
+type mtd_device, dev_type;
+
+# filesystems / proc
+type fuseblk, fs_type, file_type;
+type qtaguid_proc, fs_type, proc_type;
+type security_file, fs_type, file_type;
+
+# data files
+type gps_data_file, file_type, data_file_type;
+type platform_app_data_file, file_type, data_file_type;
+
+# sockets
+type netd_socket, file_type;
+type vold_socket, file_type;
+
+# tmpfs
+type isolated_app_tmpfs, file_type;
+type platform_app_tmpfs, file_type;
+type radio_tmpfs, file_type;
+type untrusted_app_tmpfs, file_type;
+
+# domains
+type autoplay_app, domain;
+type debuggerd, domain;
+type hostapd, domain;
+type install_recovery, domain;
+type wpa, domain;
+
+# exec types
+type debuggerd_exec, exec_type, file_type;
+type hostapd_exec, exec_type, file_type;
+type wpa_exec, exec_type, file_type;
+
+# service manager
+type mediacodec_service, service_manager_type;
